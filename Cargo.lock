@@ -825,6 +825,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "id_vtailnet"
+version = "0.1.0"
+dependencies = [
+ "id_effect",
+ "id_effect_cli",
+ "id_effect_platform",
+ "serde_json",
+ "tokio",
+ "voltaic-diag",
+ "voltaic-driver",
+]
+
+[[package]]
 name = "idna"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2036,19 +2049,6 @@ dependencies = [
  "voltaic-ast",
  "voltaic-diag",
  "voltaic-lexer",
-]
-
-[[package]]
-name = "vtailnet"
-version = "0.1.0"
-dependencies = [
- "id_effect",
- "id_effect_cli",
- "id_effect_platform",
- "serde_json",
- "tokio",
- "voltaic-diag",
- "voltaic-driver",
 ]
 
 [[package]]
