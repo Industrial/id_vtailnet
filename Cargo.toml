@@ -25,10 +25,10 @@ build = "build.rs"
 
 [dependencies]
 # One id_effect version per build (types do not unify): pinned exactly.
-id_effect = "=0.13.0"
-id_effect_cli = "=0.13.0"
+id_effect = "=0.15.0"
+id_effect_cli = "=0.15.0"
 # The Tailscale API client: reqwest behind id_effect_platform's HttpClient capability.
-id_effect_platform = "=0.13.0"
+id_effect_platform = "=0.15.0"
 # The probe scripts' ssh and bash children, as futures (a source's timeout kills them).
 tokio = { version = "1", features = ["io-util", "process"] }
 # The policy's hosts, the fleet facts, `tailscale status --json`, the API's answers.
