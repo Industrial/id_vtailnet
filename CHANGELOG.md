@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5 - 2027-01-02
+
+### Fixes and other changes
+
+- chore(deps): bump voltaic-driver to v3.3.0 (#14) (6153c6f)
+
 ## 0.1.4 - 2027-01-02
 
 ### Fixes and other changes
