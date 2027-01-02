@@ -833,7 +833,6 @@ dependencies = [
  "id_effect_platform",
  "serde_json",
  "tokio",
- "voltaic-diag",
  "voltaic-driver",
 ]
 
