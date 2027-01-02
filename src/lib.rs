@@ -4,8 +4,8 @@
 //! guarded apply: save the live policy, validate, check before, post with If-Match,
 //! check after, and post the saved policy back if the after-check fails.
 //!
-//! The source is Voltaic (`src/*.vlt`); `build.rs` compiles it into `OUT_DIR` and these
-//! `include!`s are the only Rust in the library: `common` (the error), `policy` (the
+//! The source is Voltaic (`src/*.vlt`); `build.rs` compiles it into `OUT_DIR` and the
+//! `voltaic!` modules below are the only Rust in the library: `common` (the error), `policy` (the
 //! pure parsing: HuJSON hosts, facts, tailscale status, API answers), `probe` (the pure
 //! probe plan, script and verdict), `api` (the Tailscale API capability, live and in
 //! memory), `fleet` (running probe scripts, live and scripted), `check` (the lockout
@@ -29,20 +29,16 @@
     clippy::explicit_counter_loop
 )]
 
-macro_rules! voltaic {
-    ($name:ident) => {
-        pub mod $name {
-            include!(concat!(env!("OUT_DIR"), "/", stringify!($name), ".rs"));
-        }
-    };
-}
+include!(concat!(env!("OUT_DIR"), "/voltaic.rs"));
 
-voltaic!(common);
-voltaic!(policy);
-voltaic!(probe);
-voltaic!(api);
-voltaic!(fleet);
-voltaic!(check);
-voltaic!(apply);
-voltaic!(cli);
-voltaic!(app);
+voltaic!(
+    pub common,
+    pub policy,
+    pub probe,
+    pub api,
+    pub fleet,
+    pub check,
+    pub apply,
+    pub cli,
+    pub app,
+);
